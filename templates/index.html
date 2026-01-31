@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shield-alt"></i> Password Strength Analyzer</h1>
+            <p class="subtitle">Check your password security in real-time</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <div class="password-input-container">
+                    <input type="password" id="passwordInput" placeholder="Enter your password to analyze...">
+                    <button id="togglePassword" class="toggle-btn">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <button id="analyzeBtn" class="analyze-btn">
+                    <i class="fas fa-search"></i> Analyze Password
+                </button>
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fas fa-key"></i> Generate Strong Password
+                </button>
+            </div>
+            
+            <div class="result-section">
+                <div class="strength-meter">
+                    <div class="strength-label">
+                        <span>Password Strength:</span>
+                        <span id="strengthText">Very Weak</span>
+                    </div>
+                    <div class="meter">
+                        <div id="strengthBar" class="meter-bar" style="width: 0%; background-color: #ff4d4d;"></div>
+                    </div>
+                    <div class="score">
+                        Score: <span id="scoreValue">0</span>/100
+                    </div>
+                </div>
+                
+                <div class="criteria-section">
+                    <h3><i class="fas fa-checklist"></i> Security Criteria</h3>
+                    <div class="criteria-list">
+                        <div class="criterion">
+                            <span class="criterion-icon" id="lengthIcon">○</span>
+                            <span class="criterion-text">At least 8 characters (12+ recommended)</span>
+                            <span class="criterion-value" id="lengthValue">0 chars</span>
+                        </div>
+                        <div class="criterion">
+                            <span class="criterion-icon" id="uppercaseIcon">○</span>
+                            <span class="criterion-text">Uppercase letters (A-Z)</span>
+                        </div>
+                        <div class="criterion">
+                            <span class="criterion-icon" id="lowercaseIcon">○</span>
+                            <span class="criterion-text">Lowercase letters (a-z)</span>
+                        </div>
+                        <div class="criterion">
+                            <span class="criterion-icon" id="numbersIcon">○</span>
+                            <span class="criterion-text">Numbers (0-9)</span>
+                        </div>
+                        <div class="criterion">
+                            <span class="criterion-icon" id="symbolsIcon">○</span>
+                            <span class="criterion-text">Special symbols (!@#$%^&*)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feedback-section">
+                    <h3><i class="fas fa-comment-dots"></i> Recommendations</h3>
+                    <ul id="feedbackList">
+                        <li>Enter a password to see recommendations</li>
+                    </ul>
+                </div>
+                
+                <div class="password-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Password Security Tips</h3>
+                    <ul>
+                        <li>Use at least 12 characters</li>
+                        <li>Combine uppercase, lowercase, numbers, and symbols</li>
+                        <li>Avoid common words, phrases, or patterns</li>
+                        <li>Don't use personal information</li>
+                        <li>Use unique passwords for different accounts</li>
+                        <li>Consider using a password manager</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Built with Flask • Deployed on Railway • <a href="https://github.com" target="_blank">View on GitHub</a></p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
